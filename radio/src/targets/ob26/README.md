@@ -17,7 +17,7 @@ The firmware is the source of truth for pin assignments: [hal.h](hal.h) and [../
 | Trims, toggle switches | Working |
 | Rotary encoder (direction, one count per click) | Working |
 | RGB status LED | Working. Uses EdgeTX's native status LED (colour per state, brightness in SYS → Radio Settings) |
-| Sticks, pots, sliders (ADC1) | Mapped. Pots and sliders show on the home screen. S1 (PA6) was not yet seen to respond |
+| Sticks, pots, sliders (ADC1) | Working. An early S1 (PA6) fault was a bad component on the board, now fixed |
 | SD card | Working. Needs the EdgeTX SD content pack (`c480x320`) for themes, sounds and scripts |
 | Battery voltage, RTC battery | Faked in `board.cpp` (reports 8.4 V and 3.0 V). The real divider scale is 0.6875 |
 | Audio (I2S amplifier) | Working (I2S2 + DMA to the MAX98357A) |
@@ -234,7 +234,7 @@ The `.venv` is required (the hardware-definition generator needs pydantic and lz
 
 Firmware:
 
-- Verify S1 (PA6) and calibrate sticks, pots and sliders.
+- Calibrate sticks, pots and sliders.
 - Battery voltage scaling on PA4 (scale 0.6875, so 4.2 V reads about 2.89 V), replacing the faked value.
 - RTC: there is no coin cell and VBAT is not connected, so the clock is lost at power-off. A future I2C RTC breakout fits J30, but EdgeTX has no external I2C RTC driver that I know of.
 - Optional: tune `LCD_WR_NS`.
