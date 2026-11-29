@@ -151,6 +151,15 @@ static void lcdPanelInit()
   { const uint8_t d[] = {0x02, 0x02, 0x3B}; lcdCmdData(0xB6, d, 3); }  // display function
   { const uint8_t d[] = {LCD_MADCTL}; lcdCmdData(0x36, d, 1); }
 
+  // Gamma curves (positive / negative). Without them the panel uses its flat
+  // default curve: washed-out colours and faint thin strokes.
+  { const uint8_t d[] = {0x0F, 0x1F, 0x1C, 0x0C, 0x0F, 0x08, 0x48, 0x98,
+                         0x37, 0x0A, 0x13, 0x04, 0x11, 0x0D, 0x00};
+    lcdCmdData(0xE0, d, sizeof(d)); }
+  { const uint8_t d[] = {0x0F, 0x32, 0x2E, 0x0B, 0x0D, 0x05, 0x47, 0x75,
+                         0x37, 0x06, 0x10, 0x03, 0x24, 0x20, 0x00};
+    lcdCmdData(0xE1, d, sizeof(d)); }
+
   lcdCmd(0x20);                       // display inversion off
   lcdCmd(0x29);                       // display on
   delay_ms(50);
