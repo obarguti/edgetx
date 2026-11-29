@@ -246,6 +246,13 @@ PCB / hardware:
 - Keep the core board's 40-pin FPC unpopulated.
 - Accepted risk: turning the hard power switch off during an SD write can corrupt the card.
 
+## SD card and ExpressLRS resources
+
+- **EdgeTX SD card content:** https://github.com/EdgeTX/edgetx-sdcard/releases. Use `c480x320.zip` for this radio's 480x320 screen. Sounds are a separate download from the `edgetx-sdcard-sounds` releases.
+- **EdgeTX Buddy:** https://buddy.edgetx.org/#/flash?source=cloudbuild&version=v2.12.5. Use its **SD Card content** tab (radio model Jumper T15, same screen size) to build the SD card with sounds and themes. Do not use its firmware flasher for this radio: the ob26 firmware is built from this repository, and Buddy would write another radio's firmware over it.
+- **ExpressLRS Lua scripts:** https://github.com/ExpressLRS/Lua. Copy `elrsV3.lua` (match the module firmware version, e.g. 3.3.1) into `SCRIPTS/TOOLS` on the SD card.
+- The SD card must be FAT32. Windows only offers FAT32 for cards of 32 GB or less.
+
 ## Reference documents
 
 1. FK743M2-IIT6 electrical schematic and mechanical dimensions (V1.0)
