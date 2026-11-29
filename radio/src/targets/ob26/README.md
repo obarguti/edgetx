@@ -16,14 +16,14 @@ The firmware is the source of truth for pin assignments: [hal.h](hal.h) and [../
 | Nav keys (RTN/MDL/SYS/TELE), PAGE, ENTER | Working |
 | Trims, toggle switches | Working |
 | Rotary encoder (direction, one count per click) | Working |
-| RGB status LED | Driver written, solid green once firmware is up. Not yet confirmed on hardware |
-| Sticks, pots, sliders (ADC1) | Mapped, not yet verified on hardware. Expect "throttle not stable" until the gimbals are wired |
-| SD card | Unverified. The UI showed "Storage Warning: Missing or bad radio data" on an earlier bring-up |
+| RGB status LED | Working. Uses EdgeTX's native status LED (colour per state, brightness in SYS → Radio Settings) |
+| Sticks, pots, sliders (ADC1) | Mapped. Pots and sliders show on the home screen. S1 (PA6) was not yet seen to respond |
+| SD card | Working. Needs the EdgeTX SD content pack (`c480x320`) for themes, sounds and scripts |
 | Battery voltage, RTC battery | Faked in `board.cpp` (reports 8.4 V and 3.0 V). The real divider scale is 0.6875 |
-| Audio (I2S amplifier) | Stub, no sound |
+| Audio (I2S amplifier) | Working (I2S2 + DMA to the MAX98357A) |
 | Backlight | Not controlled by the MCU. Functions only track state |
 | USB | Device enumerates (DFU/CDC). VBUS is not sensed, `usbPlugged()` always returns 0 |
-| RF module | Not implemented. V1.0 has no internal module; an external module connects to J11 (S.Port only) |
+| RF module | External module on J11 working (ExpressLRS over CRSF, S.Port half-duplex on PA9). V1.0 has no internal module |
 | RTC | Not implemented. There is no coin cell, and the core board's VBAT pin is not connected |
 
 ## Core board (FK743M2-IIT6)
@@ -167,7 +167,7 @@ Each colour goes through a 100 Ω resistor. D1 pin 3 (long leg) is the common ca
 
 These are plain GPIO outputs: one colour at a time, no dimming. The pins are also on the core board's unused FPC connector.
 
-### External module, audio and I2C (not yet in firmware)
+### External module, audio and I2C
 
 | GPIO | Header | Net | Part | Function |
 |---|---|---|---|---|
@@ -178,9 +178,9 @@ These are plain GPIO outputs: one colour at a time, no dimming. The pins are als
 | PB8 | P2-43 | I2C_SCL | J30 pin 3 | I2C1 SCL |
 | PB9 | P2-46 | I2C_SDA | J30 pin 4 | I2C1 SDA |
 
-- **J11 (external module):** pin 1 = S.Port, pin 2 = GND, pin 3 = +5V. An external module connects with 3 wires, for S.Port only. PA9 is also USART1 TX (AUX1 debug) in `hal.h`, so the two clash.
-- **J25 (I2S audio):** pin 1 = +5V, pin 2 = GND. It drives a MAX98357A amplifier and 3 W speaker kit, with GAIN and SD left at the kit's defaults.
-- **J30 (I2C):** pin 1 = +3V3, pin 2 = GND. It is for a future RTC breakout and is unused for now. The PCB has no I2C pull-ups.
+- **J11 (external module):** pin 1 = S.Port, pin 2 = GND, pin 3 = +5V. An external module connects with 3 wires, for S.Port only. It uses USART1 on PA9 in half-duplex; the AUX1 debug serial was removed because it shared that pin.
+- **J25 (I2S audio, in firmware):** pin 1 = +5V, pin 2 = GND. It drives a MAX98357A amplifier and 3 W speaker kit, with GAIN and SD left at the kit's defaults.
+- **J30 (I2C, not in firmware):** pin 1 = +3V3, pin 2 = GND. It is for a future RTC breakout and is unused for now. The PCB has no I2C pull-ups.
 
 ## Free and unused pins
 
@@ -193,8 +193,8 @@ These are plain GPIO outputs: one colour at a time, no dimming. The pins are als
 
 - Bootloader (128 KB) at `0x08000000`, firmware at `0x08020000`, both in internal flash. `firmware.bin` contains both.
 - Timers: TIM12 mixer scheduler, TIM14 millisecond timer, TIM17 encoder debounce.
-- DMA2: stream 0 ADC3, stream 4 ADC1, streams 1 and 2 AUX1 serial.
-- `hal.h` defines the AUX1 serial port (USART1 on PA9/PA10). It is used only when built with `DEBUG`.
+- DMA1: stream 4 I2S2 TX (audio). DMA2: stream 0 ADC3, stream 4 ADC1, streams 1 and 2 USART1 (external module).
+- `hal.h` maps USART1 (PA9) to the external module's S.Port. There is no AUX1 debug serial; use the USB CLI.
 - Settings storage uses a generated `yaml_datastructs_ob26.cpp`.
 - `per5ms()` is an empty stub. EdgeTX calls it every 5 ms, and the firmware needs it to link.
 - Build flags specific to this target: `PCBOB26` (set in `CMakeLists.txt`) and `RADIO_OB26` (derived by the build from the flavour name).
@@ -234,15 +234,10 @@ The `.venv` is required (the hardware-definition generator needs pydantic and lz
 
 Firmware:
 
-- Verify sticks, pots and sliders; calibrate after wiring.
-- Debug the SD card "Storage Warning".
+- Verify S1 (PA6) and calibrate sticks, pots and sliders.
 - Battery voltage scaling on PA4 (scale 0.6875, so 4.2 V reads about 2.89 V), replacing the faked value.
-- J11 S.Port (half-duplex) definition for an external module.
-- I2S2 audio driver for the MAX98357A.
 - RTC: there is no coin cell and VBAT is not connected, so the clock is lost at power-off. A future I2C RTC breakout fits J30, but EdgeTX has no external I2C RTC driver that I know of.
-- Optional: use EdgeTX's native status-LED feature for colour per state and brightness. This changes the saved settings layout.
 - Optional: tune `LCD_WR_NS`.
-- Decide where the AUX1 debug serial goes. PA9 is used by J11, and PA10 is free but is only the RX half of USART1.
 
 PCB / hardware:
 
