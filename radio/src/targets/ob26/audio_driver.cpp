@@ -83,9 +83,14 @@ int audioInit()
   return 0;
 }
 
+// Fixed headroom for the MAX98357A, which has +9 dB of gain at the kit's default
+// GAIN setting. Full-scale samples into a 3 W speaker are very loud and clip.
+// Each step is -6 dB. EdgeTX's software volume is applied before this.
+#define OB26_AUDIO_ATTENUATION_SHIFT 1
+
 static inline uint32_t stereo(audio_data_t sample)
 {
-  uint32_t s = (uint16_t)sample;
+  uint32_t s = (uint16_t)(sample >> OB26_AUDIO_ATTENUATION_SHIFT);
   return s | (s << 16);
 }
 
