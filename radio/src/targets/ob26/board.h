@@ -64,7 +64,7 @@ void getCPUUniqueID(char * s);
 extern "C" void SDRAM_Init();
 extern "C" bool SDRAM_Test();
 
-// Pulses driver: no RF module fitted yet
+// Pulses driver: external module on J11, powered from +5V (always on)
 #define INTERNAL_MODULE_ON()
 #define INTERNAL_MODULE_OFF()
 #define EXTERNAL_MODULE_ON()
@@ -73,7 +73,7 @@ extern "C" bool SDRAM_Test();
 #define BLUETOOTH_MODULE_ON()
 #define BLUETOOTH_MODULE_OFF()
 #define IS_INTERNAL_MODULE_ON()         (false)
-#define IS_EXTERNAL_MODULE_ON()         (false)
+#define IS_EXTERNAL_MODULE_ON()         (true)
 
 #define NUM_FUNCTIONS_SWITCHES          0
 

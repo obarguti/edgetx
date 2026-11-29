@@ -35,6 +35,7 @@ static void i2s_gpio_init(const stm32_i2s_t* i2s)
   };
 
   for (unsigned i = 0; i < sizeof(gpios) / sizeof(gpios[0]); i++) {
+    if (gpios[i].pin == GPIO_UNDEF) continue;  // pin not used on this board
     gpio_init_af(gpios[i].pin, gpios[i].af, GPIO_PIN_SPEED_VERY_HIGH);
   }
 }
@@ -83,7 +84,9 @@ int stm32_i2s_init(const stm32_i2s_t* i2s)
   i2s_init.Mode = LL_I2S_MODE_MASTER_TX;
   i2s_init.Standard = LL_I2S_STANDARD_PHILIPS;
   i2s_init.DataFormat = LL_I2S_DATAFORMAT_16B;
-  i2s_init.MCLKOutput = LL_I2S_MCLK_OUTPUT_ENABLE;
+  i2s_init.MCLKOutput = (i2s->MCK.pin != GPIO_UNDEF)
+                            ? LL_I2S_MCLK_OUTPUT_ENABLE
+                            : LL_I2S_MCLK_OUTPUT_DISABLE;
   i2s_init.AudioFreq = LL_I2S_AUDIOFREQ_32K;
 
   if (LL_I2S_Init(i2s->SPIx, &i2s_init) != SUCCESS) return -1;

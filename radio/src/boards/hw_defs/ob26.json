@@ -360,6 +360,7 @@
     "status_led_pwm_timer_irqhandler": "TIM7_IRQHandler"
   },
   "hardware": {
+    "has_ext_module_support": true,
     "cpu": "STM32H743xx",
     "cpu_type": "STM32H7"
   },

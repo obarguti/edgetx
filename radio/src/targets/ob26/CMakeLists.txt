@@ -23,6 +23,7 @@ set(GUI_DIR colorlcd)
 set(BITMAPS_DIR 480x272)
 set(TARGET_DIR ob26)
 set(PPM_LIMITS_SYMETRICAL YES)
+set(HARDWARE_EXTERNAL_MODULE YES)
 set(USB_SERIAL ON CACHE BOOL "Enable USB serial (CDC)")
 
 # for size report script
@@ -34,6 +35,7 @@ set(SIZE_TARGET_MEM_DEFINE "MEM_SIZE_SDRAM1=32768")
 
 add_definitions(-DPCBOB26 -DPCBHORUS)
 add_definitions(-DSTM32_SUPPORT_32BIT_TIMERS)
+add_definitions(-DUSE_CUSTOM_EXTI_IRQ)
 
 set(FLAVOUR ob26)
 
@@ -51,7 +53,6 @@ add_definitions(
 )
 
 set(SDRAM ON)
-set(AUX_SERIAL YES)
 
 add_definitions(-DAUDIO -DVOICE)
 
@@ -106,6 +107,9 @@ add_library(board OBJECT EXCLUDE_FROM_ALL
   targets/common/arm/stm32/heartbeat_driver.cpp
   targets/common/arm/stm32/mixer_scheduler_driver.cpp
   targets/common/arm/stm32/stm32_switch_driver.cpp
+  targets/common/arm/stm32/stm32_i2s.cpp
+  targets/common/arm/stm32/stm32_pulse_driver.cpp
+  targets/common/arm/stm32/trainer_driver.cpp
 )
 add_dependencies(board board_lib)
 set(FIRMWARE_SRC ${FIRMWARE_SRC} $<TARGET_OBJECTS:board>)
@@ -121,6 +125,10 @@ endif()
 
 # Make malloc() thread-safe
 add_definitions(-DTHREADSAFE_MALLOC)
+
+set(SRC ${SRC}
+  io/frsky_firmware_update.cpp
+)
 
 if (MULTIMODULE)
   add_definitions(-DMULTI_PROTOLIST)
