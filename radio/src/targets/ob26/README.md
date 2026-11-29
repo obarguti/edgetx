@@ -164,7 +164,7 @@ Each colour goes through a 100 Ω resistor. D1 pin 3 (long leg) is the common ca
 | PE5 | P2-48 | LED_R | Red | R2 to D1 pin 1 |
 | PE6 | P2-47 | LED_G | Green | R3 to D1 pin 2 |
 | PH6 | P3-34 | LED_B | Blue | R4 to D1 pin 4 |
-
+These are plain GPIO outputs driven by EdgeTX's software PWM (TIM7), which gives colour per state and brightness. The pins are also on the core board's unused FPC connector.
 These are plain GPIO outputs: one colour at a time, no dimming. The pins are also on the core board's unused FPC connector.
 
 ### External module, audio and I2C
