@@ -238,6 +238,7 @@ Firmware:
 - Battery voltage scaling on PA4 (scale 0.6875, so 4.2 V reads about 2.89 V), replacing the faked value.
 - RTC: there is no coin cell and VBAT is not connected, so the clock is lost at power-off. A future I2C RTC breakout fits J30, but EdgeTX has no external I2C RTC driver that I know of.
 - Optional: tune `LCD_WR_NS`.
+- LCD alignment: shift the picture slightly to the right by not rendering the first few columns. Future work.
 
 PCB / hardware:
 
