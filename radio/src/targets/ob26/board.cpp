@@ -158,8 +158,8 @@ void boardInit()
 
   adcInit(&_adc_driver);
 
-  // No battery sensing yet: report a healthy 8.4V / 3.0V
-  setAnalogValue(adcGetInputOffset(ADC_INPUT_VBAT), 840 * 2);
+  // The battery voltage is measured on PA4. There is no RTC coin cell, so
+  // report a healthy 3.0V for it.
   setAnalogValue(adcGetInputOffset(ADC_INPUT_RTC_BAT), 300 * 2);
 
   // all status LED colours on until the radio reports itself ready

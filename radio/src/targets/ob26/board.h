@@ -80,11 +80,13 @@ extern "C" bool SDRAM_Test();
 #define NUM_TRIMS                       8
 #define DEFAULT_STICK_DEADZONE          2
 
-// No battery sensing on the core board, the ADC value is faked in boardInit()
-#define BATTERY_WARN                  37 // 3.7V
-#define BATTERY_MIN                   35 // 3.4V
-#define BATTERY_MAX                   84 // 8.4V
-#define BATTERY_DIVIDER             1000
+// Single-cell Li-ion (1S, 3.0-4.2V) measured on PA4 through a 100k / 220k
+// divider (scale 0.6875, so 4.2V reads 2.89V). Limits are in tenths of a volt.
+#define BATTERY_WARN                  35 // 3.5V
+#define BATTERY_MIN                   33 // 3.3V
+#define BATTERY_MAX                   42 // 4.2V
+#define VBAT_DIV_R1                  100 // kOhm, Vbat to ADC
+#define VBAT_DIV_R2                  220 // kOhm, ADC to GND
 
 #if defined(__cplusplus) && !defined(SIMU)
 extern "C" {
