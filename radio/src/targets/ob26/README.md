@@ -19,14 +19,19 @@ The firmware is the source of truth for pin assignments: [hal.h](hal.h) and [../
 | RGB status LED | Working. Uses EdgeTX's native status LED (colour per state, brightness in SYS → Radio Settings) |
 | Sticks, pots, sliders (ADC1) | Working. An early S1 (PA6) fault was a bad component on the board, now fixed |
 | SD card | Working. Needs the EdgeTX SD content pack (`c480x320`) for themes, sounds and scripts |
-| Battery voltage, RTC battery | Faked in `board.cpp` (reports 8.4 V and 3.0 V). The real divider scale is 0.6875 |
+| Battery voltage | Working. Measured on PA4 through the 100k / 220k divider (scale 0.6875), 1S Li-ion limits. Set Battery calibration in SYS → Hardware to match a multimeter |
+| RTC battery reading | Faked in `board.cpp` (reports 3.0 V), since there is no coin cell |
 | Audio (I2S amplifier) | Working (I2S2 + DMA to the MAX98357A) |
 | Backlight | Not controlled by the MCU. Functions only track state |
 | USB | Device enumerates (DFU/CDC). VBUS is not sensed, `usbPlugged()` always returns 0 |
 | RF module | External module on J11 working (ExpressLRS over CRSF, S.Port half-duplex on PA9). V1.0 has no internal module |
-| RTC | Not implemented. There is no coin cell, and the core board's VBAT pin is not connected |
+| RTC | Working. External DS3231 module on J30 (I2C1, PB8 SCL / PB9 SDA), driver in `rtc_driver.cpp`. The STM32's own RTC is not used |
+| Main view layout | S1, S2, S3 across the bottom, one slider (LS) on the left and one (RS) on the right (`MAIN_VIEW_FLEX_SLOTS` in `hal.h`) |
+| Sticks widget | Shows both gimbals as squares with a dot, including trim (`widgets/sticks.cpp`) |
 
 ## Core board (FK743M2-IIT6)
+
+Header pinout of the core board: see [PINOUT.md](PINOUT.md).
 
 - STM32H743IIT6, 25 MHz HSE, 32.768 kHz LSE
 - W9825G6 32 MB SDRAM on FMC bank 1 at `0xC0000000`
@@ -78,7 +83,7 @@ Gimbal, pot and slider headers: pin 1 (square) = +3V3, pin 2 = wiper (100 nF to 
 | PC1 | P3-20 | SR | J16 | INP11 | SL2 (right slider) |
 | PA4 | P3-45 | BATT_DIV | R1 / R5 / C1 | INP18 | VBAT (battery sense, scale 0.6875) |
 
-The RTC battery reading uses the internal VBAT channel on ADC3. It is faked, since there is no coin cell.
+The RTC battery reading uses the internal VBAT channel on ADC3. It is faked, since there is no coin cell. The clock is a DS3231 module on J30, which has its own backup cell.
 
 ### Keys (active low, internal pull-up)
 
@@ -180,7 +185,7 @@ These are plain GPIO outputs: one colour at a time, no dimming. The pins are als
 
 - **J11 (external module):** pin 1 = S.Port, pin 2 = GND, pin 3 = +5V. An external module connects with 3 wires, for S.Port only. It uses USART1 on PA9 in half-duplex; the AUX1 debug serial was removed because it shared that pin.
 - **J25 (I2S audio, in firmware):** pin 1 = +5V, pin 2 = GND. It drives a MAX98357A amplifier and 3 W speaker kit, with GAIN and SD left at the kit's defaults.
-- **J30 (I2C, not in firmware):** pin 1 = +3V3, pin 2 = GND. It is for a future RTC breakout and is unused for now. The PCB has no I2C pull-ups.
+- **J30 (I2C1):** pin 1 = +3V3, pin 2 = GND, pin 3 = SCL, pin 4 = SDA. A DS3231 module is fitted (address 0x68, it also carries an AT24C32 EEPROM at 0x57 that the firmware does not use). The PCB has no I2C pull-ups, so the module's own pull-ups are what the bus relies on.
 
 ## Free and unused pins
 
@@ -235,14 +240,12 @@ The `.venv` is required (the hardware-definition generator needs pydantic and lz
 Firmware:
 
 - Calibrate sticks, pots and sliders.
-- Battery voltage scaling on PA4 (scale 0.6875, so 4.2 V reads about 2.89 V), replacing the faked value.
-- RTC: there is no coin cell and VBAT is not connected, so the clock is lost at power-off. A future I2C RTC breakout fits J30, but EdgeTX has no external I2C RTC driver that I know of.
 - Optional: tune `LCD_WR_NS`.
 - LCD alignment: shift the picture slightly to the right by not rendering the first few columns. Future work.
 
 PCB / hardware:
 
-- Add I2C pull-ups if an RTC breakout is used on J30.
+- Optional: add I2C pull-ups on the PCB, so the bus does not depend on the RTC module's pull-ups.
 - Optional debounce capacitors on the encoder A/B lines.
 - Keep the core board's 40-pin FPC unpopulated.
 - Accepted risk: turning the hard power switch off during an SD write can corrupt the card.
