@@ -245,8 +245,6 @@ Firmware:
 
 PCB / hardware:
 
-- Optional: add I2C pull-ups on the PCB, so the bus does not depend on the RTC module's pull-ups.
-- Optional debounce capacitors on the encoder A/B lines.
 - Keep the core board's 40-pin FPC unpopulated.
 - Accepted risk: turning the hard power switch off during an SD write can corrupt the card.
 
