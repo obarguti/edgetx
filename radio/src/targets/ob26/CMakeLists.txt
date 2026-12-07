@@ -56,6 +56,9 @@ set(SDRAM ON)
 
 add_definitions(-DAUDIO -DVOICE)
 
+# External DS3231 RTC on I2C1 (J30), see rtc_driver.cpp
+add_definitions(-DRTCLOCK)
+
 # RGB status LED: colour per state and brightness (EdgeTX's stock LED driver)
 add_definitions(-DSTATUS_LED_PWM)
 
@@ -80,13 +83,13 @@ set(BOARD_COMMON_SRC
   ${TARGET_SRC_DIR}/lcd_driver.cpp
   ${TARGET_SRC_DIR}/backlight_driver.cpp
   ${TARGET_SRC_DIR}/sdram_driver.cpp
+  ${TARGET_SRC_DIR}/rtc_driver.cpp
   targets/common/arm/stm32/abnormal_reboot.cpp
   targets/common/arm/stm32/delays_driver.cpp
   targets/common/arm/stm32/dma2d.cpp
   targets/common/arm/stm32/flash_driver.cpp
   targets/common/arm/stm32/rotary_encoder_driver.cpp
   targets/common/arm/stm32/pwr_driver.cpp
-  targets/common/arm/stm32/rtc_driver.cpp
   targets/common/arm/stm32/watchdog_driver.cpp
 )
 

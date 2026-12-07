@@ -148,6 +148,7 @@ void boardInit()
   pwrInit();
   delaysInit();
   timersInit();
+  rtcInit();  // external DS3231 on I2C1
   rotaryEncoderInit();
 
   usbInit();

@@ -56,6 +56,18 @@ Pins used by the core board (do not reuse):
 
 #define ADC_VREF_PREC2                  330
 
+// Flex inputs in ob26.json order: 0 S1, 1 S2, 2 S3, 3 LS, 4 RS.
+// Main view slots { BL, BC, BR, left, right, left2, right2 }: the three pots
+// share the bottom row, one slider on each side (no second slider per side).
+#define MAIN_VIEW_FLEX_SLOTS  { 0, 1, 2, 3, 4, -1, -1 }
+
+// I2C1 on J30: external DS3231 RTC (the PCB has no pull-ups, the module does)
+#define I2C_B1                          I2C1
+#define I2C_B1_SCL_GPIO                 GPIO_PIN(GPIOB, 8)
+#define I2C_B1_SDA_GPIO                 GPIO_PIN(GPIOB, 9)
+#define I2C_B1_GPIO_AF                  LL_GPIO_AF_4
+#define I2C_B1_CLK_RATE                 100000
+
 // User LED on the core board (PH7)
 #define LED_USER_GPIO                   GPIO_PIN(GPIOH, 7)
 
