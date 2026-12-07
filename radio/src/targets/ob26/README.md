@@ -239,7 +239,6 @@ The `.venv` is required (the hardware-definition generator needs pydantic and lz
 
 Firmware:
 
-- Calibrate sticks, pots and sliders.
 - Optional: tune `LCD_WR_NS`.
 - LCD alignment: shift the picture slightly to the right by not rendering the first few columns. Future work.
 
