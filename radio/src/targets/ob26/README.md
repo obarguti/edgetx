@@ -168,8 +168,8 @@ Each colour goes through a 100 Ω resistor. D1 pin 3 (long leg) is the common ca
 | PE5 | P2-48 | LED_R | Red | R2 to D1 pin 1 |
 | PE6 | P2-47 | LED_G | Green | R3 to D1 pin 2 |
 | PH6 | P3-34 | LED_B | Blue | R4 to D1 pin 4 |
-These are plain GPIO outputs driven by EdgeTX's software PWM (TIM7), which gives colour per state and brightness. The pins are also on the core board's unused FPC connector.
-These are plain GPIO outputs: one colour at a time, no dimming. The pins are also on the core board's unused FPC connector.
+These are plain GPIO outputs driven by EdgeTX's software PWM (TIM7), which gives colour per state and brightness.
+These are plain GPIO outputs: one colour at a time, no dimming.
 
 ### External module, audio and I2C
 
@@ -190,7 +190,6 @@ These are plain GPIO outputs: one colour at a time, no dimming. The pins are als
 
 - **Free GPIOs:** PA5, PA7, PA8, PA10, PB0, PB1, PB4, PB5, PC2_C, PC3_C, PF6, PF7, PG3, PH10, PH11, PI8, PI11.
 - **Shared pins:** none.
-- **Core board's 40-pin FPC:** not used.
 - **Not on the board:** buzzer, haptic motor, test points, UART header, SWD header.
 
 ## Firmware layout
