@@ -39,7 +39,6 @@ Header pinout of the core board: see [PINOUT.md](PINOUT.md).
 - microSD on SDMMC1
 - USB-C (full speed), DFU via the system bootloader (hold BOOT, tap RESET)
 - Onboard user LED (PH7), SWD, BOOT and RESET
-- A 40-pin FPC (RGB/LTDC and touch) shares nets with PI0-PI7, PE5, PE6, PH4, PH6, PD6, PA2 and PG\*. **Keep it unpopulated.**
 - The FMC data pins are used by the SDRAM, so the LCD cannot use FMC. The LCD is bit-banged over GPIO.
 
 Power: the manufacturer recommends powering from 5 V or USB. The onboard 3.3 V regulator should not supply more than about 200 mA externally, so do not power the LCD backlight from it. Running at 480 MHz generates substantial heat; this target runs at 400 MHz (VOS1).
@@ -243,7 +242,6 @@ Firmware:
 
 PCB / hardware:
 
-- Keep the core board's 40-pin FPC unpopulated.
 - Accepted risk: turning the hard power switch off during an SD write can corrupt the card.
 
 ## SD card and ExpressLRS resources
